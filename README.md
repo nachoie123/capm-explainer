@@ -24,7 +24,7 @@ Sin instalar nada: [nachosanbenito.com/capm-explainer/app](https://nachosanbenit
 
 ## App para Mac
 
-Descárgala en [Releases](https://github.com/nachoie123/capm-explainer/releases/latest): `CAPM-Explainer-AppleSilicon.dmg` (M1 y posteriores) o `CAPM-Explainer-Intel.dmg`. No está notarizada por Apple: la primera vez, *System Settings › Privacy & Security › Open Anyway*. Cada release publica su SHA-256.
+Descárgala en [Releases](https://github.com/nachoie123/capm-explainer/releases/latest): `CAPM-Explainer.pkg` (Apple Silicon e Intel, macOS 14 o posterior). Está firmada y notarizada por Apple, y se actualiza sola.
 
 Para fabricarla tú: `./build.sh && tools/dmg.sh` (se niega a empaquetar si hay cambios sin commitear y pasa `tools/seguridad.py`, cuyo resultado está en [docs/seguridad.md](docs/seguridad.md)).
 

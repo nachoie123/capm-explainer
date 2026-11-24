@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CAPM Explainer</title>
 <meta name="description" content="Type a company and watch its expected return get derived: beta fitted to five years of real monthly returns, the risk-free rate, the market premium. Free Mac app, open source.">
+<link rel="canonical" href="https://nachosanbenito.com/capm-explainer/">
 <meta property="og:title" content="CAPM Explainer: where an expected return comes from">
 <meta property="og:description" content="Beta is the slope of a line through 59 real months. Fit it, feed it into E[R] = Rf + β(E[Rm] − Rf), and see where the answer breaks.">
 <meta property="og:image" content="https://nachosanbenito.com/capm-explainer/poster.jpg">
@@ -256,7 +257,7 @@
     </div>
 
     <figure class="fig" id="hero-fig" style="margin:0">
-      <svg class="chart" id="hero-chart" role="img" aria-label="Scatter of 59 monthly returns, Inditex against the Euro Stoxx 50, December 2021 to October 2026, with the least squares line. Its slope, beta, is 1.141."></svg>
+      <svg class="chart" id="hero-chart" role="img" aria-label="Scatter of 59 monthly returns, Inditex against the Euro Stoxx 50, December 2021 to 2 October 2026, with the least squares line. Its slope, beta, is 1.141."></svg>
       <div class="eq" aria-label="Expected return 5.84% equals 2.50% plus 1.141 times 2.93%">
         <div class="term er dn wait" id="t-er"><span class="num">5.84%</span><i>E[R], expected return</i></div>
         <div class="op">=</div>
@@ -267,7 +268,7 @@
         <div class="term p up wait" id="t-p"><span class="num">2.93%</span><i><span class="lg">E[R<sub>m</sub>] − R<sub>f</sub>, </span>the premium</i></div>
       </div>
       <figcaption class="figbar">
-        <span>Inditex vs Euro Stoxx 50, 59 months. <span id="hero-stat" class="tab">β 1.141 · R² 44.5%</span></span>
+        <span>Inditex vs Euro Stoxx 50, 59 months, data to 2 Oct 2026. <span id="hero-stat" class="tab">β 1.141 · R² 44.5%</span></span>
         <span><span id="hero-hint" style="color:var(--ink)">Drag any dot.</span> <button class="link" id="hero-reset" type="button" hidden>Reset</button> <button class="link" id="hero-replay" type="button">Replay</button></span>
       </figcaption>
     </figure>
@@ -314,14 +315,14 @@
     <p class="lead">Beta says how much market risk you carry. These two say what that risk pays.</p></div>
     <div class="pieces">
       <ol class="steps">
-        <li><span class="f"><span class="t-rf">R<sub>f</sub></span> = 2.50%</span><p>The safe rate. US stocks use the live 10-year Treasury (^TNX, 5.28% in the runs on this page). Yahoo has no Bund yield, so euro and pound stocks start from a default you can change.</p></li>
+        <li><span class="f"><span class="t-rf">R<sub>f</sub></span> = 2.50%</span><p>The safe rate. US stocks use the live 10-year Treasury (^TNX, 5.28% on 2 October 2026, the date of every run on this page). Yahoo has no Bund yield, so euro and pound stocks start from a default you can change.</p></li>
         <li><span class="f">E[R<sub>m</sub>] = 2.36% × (1 + 3%) + 3% = 5.43%</span><p>The market's return, looking forward, by the Gordon model: the dividend yield of a Euro Stoxx 50 ETF (EXW1.DE), grown at g = 3%. Not a historical average. g is yours to change.</p></li>
         <li><span class="f"><span class="t-p">Premium</span> = 5.43% − 2.50% = 2.93%</span><p>What the market pays above the safe rate.</p></li>
         <li class="total"><span class="f"><span class="t-er">E[R]</span> = <span class="t-rf">2.50%</span> + <span class="t-b">1.141</span> × <span class="t-p">2.93%</span> = <span class="t-er">5.84%</span></span><p>What an investor should ask of Inditex per year, for the market risk it carries. The app's real output for ITX.MC.</p></li>
       </ol>
       <figure class="appclip">
         <video data-src="media/app-itx.mp4" poster="media/app-itx.jpg" width="640" height="758" muted loop playsinline preload="none" aria-label="Screen recording of the app chaining the Gordon sub-calculation into the main formula"></video>
-        <figcaption>Real recording. The app chains the Gordon sub-step back into the main formula (its interface is in Spanish).</figcaption>
+        <figcaption>Real recording of the web version, in Spanish. The app chains the Gordon sub-step back into the main formula.</figcaption>
       </figure>
     </div>
   </section>
@@ -332,8 +333,8 @@
     <dl class="limits">
       <div><dt class="t-b">44.5%<small>R², Inditex</small></dt><dd>of Inditex's monthly moves are explained by the market. The other 55.5% is the company's own news, which CAPM says you are not paid for. The app prints R² next to every beta.</dd></div>
       <div><dt>0.80 to 1.48<small>95% range for β</small></dt><dd>Standard error 0.169 over 59 months. Push both ends through the formula and the 5.84% becomes anything from <b>4.85%</b> to <b>6.84%</b>. The point estimate is the middle of a wide band.</dd></div>
-      <div><dt>1.13 → 1.18<small>β, first half → second half</small></dt><dd>Beta over the first 29 months (Dec 2021 to Apr 2024) against the last 30 (May 2024 to Oct 2026). It holds steady, so the slope is not a fluke of one period.</dd></div>
-      <div><dt class="t-er">−0.26%<small>US market premium</small></dt><dd class="wide"><p>The Gordon return of the S&amp;P 500 (5.02%: a thin 0.98% dividend yield grown at g = 4%) sits below the 10-year Treasury (5.28%). The premium turns negative, so in the US a riskier stock gets a <b>lower</b> expected return. That is the model being honest about its inputs, and why g is adjustable.</p>
+      <div><dt>1.13 → 1.18<small>β, first half → second half</small></dt><dd>Beta over the first 29 months (Dec 2021 to Apr 2024) against the last 30 (May 2024 to Oct 2026; the last dot is only the first two trading days of October). It holds steady, so the slope is not a fluke of one period.</dd></div>
+      <div><dt class="t-er">−0.26%<small>US market premium, 2 Oct 2026</small></dt><dd class="wide"><p>On that day the Gordon return of the S&amp;P 500 (5.02%: a thin 0.98% dividend yield grown at g = 4%) sat below the 10-year Treasury (5.28%). The premium turned negative, so a riskier US stock got a <b>lower</b> expected return. By 23 November the Treasury was at 4.92% and the same formula gave a premium just above zero (5.04% − 4.92% = 0.12%). That is the model being honest about its inputs, and why g is adjustable.</p>
         <div class="sml">
           <svg class="chart" id="sml" role="img" aria-label="Expected return against beta. The euro line rises with beta; the US line falls slightly, with Nvidia lowest at 4.70%."></svg>
           <div class="tablewrap"><table>
@@ -344,7 +345,7 @@
               <tr><td>MSFT</td><td>1.053</td><td>37.9%</td><td>5.28%</td><td>5.01%</td></tr>
               <tr><td>AAPL</td><td>1.098</td><td>48.2%</td><td>5.28%</td><td>4.99%</td></tr>
               <tr><td>NVDA</td><td>2.231</td><td>50.5%</td><td>5.28%</td><td>4.70%</td></tr>
-            </tbody></table><p class="note">E[R] from the app's unrounded inputs: US R<sub>f</sub> 5.277%, US premium −0.258%.</p></div>
+            </tbody></table><p class="note">E[R] from the app's unrounded inputs, 2 October 2026: US R<sub>f</sub> 5.277%, US premium −0.258%.</p></div>
         </div></dd></div>
       <div><dt>0.02%<small>R², Repsol</small></dt><dd>Repsol's beta comes out at 0.02, but the market explains 0.02% of its moves: Yahoo's data for it is noisy. The app flags that beta as unreliable instead of passing it off as real.</dd></div>
     </dl>
@@ -377,7 +378,7 @@
 cd capm-explainer
 pip install -r requirements.txt
 python server.py   # then open http://localhost:8000</pre>
-      <p class="note">The app needs its small Python server (it fetches Yahoo data and does the maths), so it can't run as a static page here. There's also a command line: <code>python capm.py KO</code>.</p>
+      <p class="note">This version runs on your computer: a small Python server fetches Yahoo data and does the maths. There's also a command line: <code>python capm.py KO</code>.</p>
     </div>
   </section>
 
