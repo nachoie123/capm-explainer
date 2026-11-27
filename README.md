@@ -18,6 +18,10 @@ Desglosa la fórmula del CAPM componente a componente, en vez de escupir un núm
 - **Buscador por nombre**: resuelve `Repsol` → `REP.MC` automáticamente vía la búsqueda de Yahoo.
 - **Mercados soportados**: EE. UU. (USD), Eurozona (EUR), Reino Unido (GBP).
 
+## Película
+
+48 segundos con la app de Mac de verdad (Inditex, 27/11/2026) y el modelo en 3D: [nachosanbenito.com/capm-explainer/#film](https://nachosanbenito.com/capm-explainer/#film).
+
 ## Versión web
 
 Sin instalar nada: [nachosanbenito.com/capm-explainer/app](https://nachosanbenito.com/capm-explainer/app/). Es la misma interfaz; los datos de Yahoo los pide un Cloudflare Worker (`worker/worker.js`, port de `capm.py`; se publica con `cd worker && npx wrangler deploy`).
