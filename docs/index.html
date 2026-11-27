@@ -230,7 +230,7 @@
     .term .lg{display:none}
     .appclip{max-width:320px}
     .play i{width:68px;height:48px;border-radius:12px}.play i svg{width:22px;height:22px}.play span{left:14px;bottom:12px;font-size:14px}.play small{right:10px;bottom:10px}
-    .play i{position:relative;left:22%;top:32%} /* phone: the centred button would hide "Expected return" and 5.84%; empty corner under the result */
+    .play i{position:relative;left:22%;top:32%} /* phone: the centred button would hide "Expected return" and 6.10%; empty corner under the result */
     .limits>div{grid-template-columns:1fr}
     .isteps>li{grid-template-columns:1fr;padding-left:44px}
     .iart{margin-left:-44px}
@@ -249,6 +249,7 @@
     <div>
       <h1>CAPM Explainer <span class="sub">Where an expected return comes from.</span></h1>
       <p class="lead">Type a company. The app fits beta to five years of real monthly returns, then builds the expected return piece by piece.</p>
+      <p class="note" style="margin:-16px 0 24px">Data to 27 November 2026, from Yahoo Finance.</p>
       <div class="cta">
         <a class="btn main" href="https://github.com/nachoie123/capm-explainer/releases/latest/download/CAPM-Explainer.pkg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download for Mac</a>
         <a class="btn ghost" href="app/">Use it in the browser</a>
@@ -257,18 +258,18 @@
     </div>
 
     <figure class="fig" id="hero-fig" style="margin:0">
-      <svg class="chart" id="hero-chart" role="img" aria-label="Scatter of 59 monthly returns, Inditex against the Euro Stoxx 50, December 2021 to 2 October 2026, with the least squares line. Its slope, beta, is 1.141."></svg>
-      <div class="eq" aria-label="Expected return 5.84% equals 2.50% plus 1.141 times 2.93%">
-        <div class="term er dn wait" id="t-er"><span class="num">5.84%</span><i>E[R], expected return</i></div>
+      <svg class="chart" id="hero-chart" role="img" aria-label="Scatter of 59 monthly returns, Inditex against the Euro Stoxx 50, January 2022 to 27 November 2026, with the least squares line. Its slope, beta, is 1.129."></svg>
+      <div class="eq" aria-label="Expected return 6.10% equals 2.50% plus 1.129 times 3.19%">
+        <div class="term er dn wait" id="t-er"><span class="num">6.10%</span><i>E[R], expected return</i></div>
         <div class="op">=</div>
         <div class="term rf up wait" id="t-rf"><span class="num">2.50%</span><i>R<sub>f</sub>, the safe rate</i></div>
         <div class="op">+</div>
-        <div class="term b dn wait" id="t-b"><span class="num">1.141</span><i>β, slope of the line</i></div>
+        <div class="term b dn wait" id="t-b"><span class="num">1.129</span><i>β, slope of the line</i></div>
         <div class="op">×</div>
-        <div class="term p up wait" id="t-p"><span class="num">2.93%</span><i><span class="lg">E[R<sub>m</sub>] − R<sub>f</sub>, </span>the premium</i></div>
+        <div class="term p up wait" id="t-p"><span class="num">3.19%</span><i><span class="lg">E[R<sub>m</sub>] − R<sub>f</sub>, </span>the premium</i></div>
       </div>
       <figcaption class="figbar">
-        <span>Inditex vs Euro Stoxx 50, 59 months, data to 2 Oct 2026. <span id="hero-stat" class="tab">β 1.141 · R² 44.5%</span></span>
+        <span>Inditex vs Euro Stoxx 50, 59 months, data to 27 Nov 2026. <span id="hero-stat" class="tab">β 1.129 · R² 42.9%</span></span>
         <span><span id="hero-hint" style="color:var(--ink)">Drag any dot.</span> <button class="link" id="hero-reset" type="button" hidden>Reset</button> <button class="link" id="hero-replay" type="button">Replay</button></span>
       </figcaption>
     </figure>
@@ -298,11 +299,11 @@
         </div>
         <div class="fig" style="padding:12px 12px 8px">
           <h3>Total squared error for every slope</h3>
-          <svg class="chart" id="bowl" role="img" aria-label="Total squared error as a function of the slope: a bowl with its bottom at 1.141"></svg>
+          <svg class="chart" id="bowl" role="img" aria-label="Total squared error as a function of the slope: a bowl with its bottom at 1.129"></svg>
         </div>
         <dl class="readout">
           <div style="display:contents"><dt>Your line, total area (%²)</dt><dd id="ls-mine">0</dd></div>
-          <div class="best" style="display:contents"><dt>Least squares, β 1.141 (%²)</dt><dd id="ls-best">0</dd></div>
+          <div class="best" style="display:contents"><dt>Least squares, β 1.129 (%²)</dt><dd id="ls-best">0</dd></div>
         </dl>
         <p class="verdict" id="ls-verdict" aria-live="polite"></p>
       </div>
@@ -315,10 +316,10 @@
     <p class="lead">Beta says how much market risk you carry. These two say what that risk pays.</p></div>
     <div class="pieces">
       <ol class="steps">
-        <li><span class="f"><span class="t-rf">R<sub>f</sub></span> = 2.50%</span><p>The safe rate. US stocks use the live 10-year Treasury (^TNX, 5.28% on 2 October 2026, the date of every run on this page). Yahoo has no Bund yield, so euro and pound stocks start from a default you can change.</p></li>
-        <li><span class="f">E[R<sub>m</sub>] = 2.36% × (1 + 3%) + 3% = 5.43%</span><p>The market's return, looking forward, by the Gordon model: the dividend yield of a Euro Stoxx 50 ETF (EXW1.DE), grown at g = 3%. Not a historical average. g is yours to change.</p></li>
-        <li><span class="f"><span class="t-p">Premium</span> = 5.43% − 2.50% = 2.93%</span><p>What the market pays above the safe rate.</p></li>
-        <li class="total"><span class="f"><span class="t-er">E[R]</span> = <span class="t-rf">2.50%</span> + <span class="t-b">1.141</span> × <span class="t-p">2.93%</span> = <span class="t-er">5.84%</span></span><p>What an investor should ask of Inditex per year, for the market risk it carries. The app's real output for ITX.MC.</p></li>
+        <li><span class="f"><span class="t-rf">R<sub>f</sub></span> = 2.50%</span><p>The safe rate. US stocks use the live 10-year Treasury (^TNX, 4.93% on 27 November 2026, the date of every run on this page). Yahoo has no Bund yield, so euro and pound stocks start from a default you can change.</p></li>
+        <li><span class="f">E[R<sub>m</sub>] = 2.61% × (1 + 3%) + 3% = 5.69%</span><p>The market's return, looking forward, by the Gordon model: the dividend yield of a Euro Stoxx 50 ETF (EXW1.DE), grown at g = 3%. Not a historical average. g is yours to change.</p></li>
+        <li><span class="f"><span class="t-p">Premium</span> = 5.69% − 2.50% = 3.19%</span><p>What the market pays above the safe rate.</p></li>
+        <li class="total"><span class="f"><span class="t-er">E[R]</span> = <span class="t-rf">2.50%</span> + <span class="t-b">1.129</span> × <span class="t-p">3.19%</span> = <span class="t-er">6.10%</span></span><p>What an investor should ask of Inditex per year, for the market risk it carries. The app's real output for ITX.MC.</p></li>
       </ol>
       <figure class="appclip">
         <video data-src="media/app-itx.mp4" poster="media/app-itx.jpg" width="640" height="758" muted loop playsinline preload="none" aria-label="Screen recording of the app chaining the Gordon sub-calculation into the main formula"></video>
@@ -331,23 +332,23 @@
     <div class="col"><h2>Where it breaks.</h2>
     <p class="lead">A number with no error bar is a guess. All of these are measured on the same data.</p></div>
     <dl class="limits">
-      <div><dt class="t-b">44.5%<small>R², Inditex</small></dt><dd>of Inditex's monthly moves are explained by the market. The other 55.5% is the company's own news, which CAPM says you are not paid for. The app prints R² next to every beta.</dd></div>
-      <div><dt>0.80 to 1.48<small>95% range for β</small></dt><dd>Standard error 0.169 over 59 months. Push both ends through the formula and the 5.84% becomes anything from <b>4.85%</b> to <b>6.84%</b>. The point estimate is the middle of a wide band.</dd></div>
-      <div><dt>1.13 → 1.18<small>β, first half → second half</small></dt><dd>Beta over the first 29 months (Dec 2021 to Apr 2024) against the last 30 (May 2024 to Oct 2026; the last dot is only the first two trading days of October). It holds steady, so the slope is not a fluke of one period.</dd></div>
-      <div><dt class="t-er">−0.26%<small>US market premium, 2 Oct 2026</small></dt><dd class="wide"><p>On that day the Gordon return of the S&amp;P 500 (5.02%: a thin 0.98% dividend yield grown at g = 4%) sat below the 10-year Treasury (5.28%). The premium turned negative, so a riskier US stock got a <b>lower</b> expected return. By 23 November the Treasury was at 4.92% and the same formula gave a premium just above zero (5.04% − 4.92% = 0.12%). That is the model being honest about its inputs, and why g is adjustable.</p>
+      <div><dt class="t-b">42.9%<small>R², Inditex</small></dt><dd>of Inditex's monthly moves are explained by the market. The other 57.1% is the company's own news, which CAPM says you are not paid for. The app prints R² next to every beta.</dd></div>
+      <div><dt>0.78 to 1.47<small>95% range for β</small></dt><dd>Standard error 0.173 over 59 months. Push both ends through the formula and the 6.10% becomes anything from <b>5.00%</b> to <b>7.20%</b>. The point estimate is the middle of a wide band.</dd></div>
+      <div><dt>1.17 → 1.05<small>β, first half → second half</small></dt><dd>Beta over the first 29 months (Jan 2022 to May 2024) against the last 30 (Jun 2024 to Nov 2026; the last dot is November to date). It drifts down a little, well inside the error band, so the slope is not a fluke of one period.</dd></div>
+      <div><dt class="t-er">+0.15%<small>US market premium, 27 Nov 2026</small></dt><dd class="wide"><p>On 27 November the Gordon return of the S&amp;P 500 (5.08%: a thin 1.04% dividend yield grown at g = 4%) sits barely above the 10-year Treasury (4.93%). A premium of 0.15% means extra risk pays almost nothing: Nvidia, with more than twice the market's beta, gets 5.30%, and Coca-Cola 4.96%. On 2 October, with the Treasury at 5.28%, the same formula gave a negative premium (−0.26%), and riskier US stocks got <b>lower</b> returns. That is the model being honest about its inputs, and why g is adjustable.</p>
         <div class="sml">
-          <svg class="chart" id="sml" role="img" aria-label="Expected return against beta. The euro line rises with beta; the US line falls slightly, with Nvidia lowest at 4.70%."></svg>
+          <svg class="chart" id="sml" role="img" aria-label="Expected return against beta. The euro line rises with beta; the US line is almost flat, with Nvidia highest at 5.30%."></svg>
           <div class="tablewrap"><table>
             <thead><tr><th>Ticker</th><th>β</th><th>R²</th><th>R<sub>f</sub></th><th>E[R]</th></tr></thead>
             <tbody>
-              <tr><td>ITX.MC</td><td>1.141</td><td>44.5%</td><td>2.50%</td><td>5.84%</td></tr>
-              <tr><td>KO</td><td>0.284</td><td>7.8%</td><td>5.28%</td><td>5.20%</td></tr>
-              <tr><td>MSFT</td><td>1.053</td><td>37.9%</td><td>5.28%</td><td>5.01%</td></tr>
-              <tr><td>AAPL</td><td>1.098</td><td>48.2%</td><td>5.28%</td><td>4.99%</td></tr>
-              <tr><td>NVDA</td><td>2.231</td><td>50.5%</td><td>5.28%</td><td>4.70%</td></tr>
-            </tbody></table><p class="note">E[R] from the app's unrounded inputs, 2 October 2026: US R<sub>f</sub> 5.277%, US premium −0.258%.</p></div>
+              <tr><td>ITX.MC</td><td>1.129</td><td>42.9%</td><td>2.50%</td><td>6.10%</td></tr>
+              <tr><td>KO</td><td>0.218</td><td>4.9%</td><td>4.93%</td><td>4.96%</td></tr>
+              <tr><td>MSFT</td><td>1.060</td><td>38.9%</td><td>4.93%</td><td>5.09%</td></tr>
+              <tr><td>AAPL</td><td>1.042</td><td>45.0%</td><td>4.93%</td><td>5.09%</td></tr>
+              <tr><td>NVDA</td><td>2.400</td><td>55.2%</td><td>4.93%</td><td>5.30%</td></tr>
+            </tbody></table><p class="note">E[R] from the app's unrounded inputs, 27 November 2026: US R<sub>f</sub> 4.928%, US premium +0.154%.</p></div>
         </div></dd></div>
-      <div><dt>0.02%<small>R², Repsol</small></dt><dd>Repsol's beta comes out at 0.02, but the market explains 0.02% of its moves: Yahoo's data for it is noisy. The app flags that beta as unreliable instead of passing it off as real.</dd></div>
+      <div><dt>0.03%<small>R², Repsol</small></dt><dd>Repsol's beta comes out at 0.03, but the market explains 0.03% of its moves: Yahoo's data for it is noisy. The app flags that beta as unreliable instead of passing it off as real.</dd></div>
     </dl>
   </section>
 
@@ -387,9 +388,9 @@ python server.py   # then open http://localhost:8000</pre>
 
 <script>
 (() => {
-  /* 59 real monthly returns in %, [Euro Stoxx 50, Inditex], Dec 2021 to Oct 2026, from the app's own capm.py (Yahoo Finance) */
-  const DATA = [[5.792,2.405],[-2.88,-6.274],[-5.997,-11.743],[-0.553,-16.186],[-2.554,3.999],[-0.359,11.393],[-8.824,-3.573],[7.33,9.727],[-5.147,-9.033],[-5.659,-1.253],[9.021,9.98],[9.597,8.37],[-4.316,-0.04],[9.749,15.171],[1.8,1.642],[1.809,6.222],[1.026,2.798],[-3.241,0.417],[4.292,13.327],[1.642,-1.833],[-3.896,1.58],[-2.85,-0.198],[-2.72,-6.06],[7.913,16.221],[3.176,4.229],[2.803,0.71],[4.934,3.274],[4.216,13.802],[-3.191,-6.599],[1.269,1.657],[-1.799,6.428],[-0.431,-3.236],[1.745,9.184],[0.857,8.493],[-3.456,-0.149],[-0.481,-0.229],[1.906,-4.868],[7.984,6.205],[3.342,-1.366],[-3.938,-11.827],[-1.68,4.846],[3.999,1.016],[-1.18,-7.418],[0.315,-5.138],[0.598,0.692],[3.33,11.303],[2.388,3.751],[0.108,0.731],[2.174,16.767],[2.701,-2.378],[3.205,3.309],[-9.264,-13.34],[5.598,4.484],[2.874,5.378],[4.587,3.415],[0.473,2.395],[0.978,2.764],[-2.354,-7.034],[-0.367,-1.372]];
-  const RF = 2.50, MRP = 2.9308;   // capm.py output for ITX.MC: Rf (EUR default), E[Rm] 5.4308% − Rf
+  /* 59 real monthly returns in %, [Euro Stoxx 50, Inditex], Jan 2022 to Nov 2026 (data to 27 Nov 2026), same series as the Mac app (Yahoo Finance) */
+  const DATA = [[-2.88,-6.274],[-5.997,-11.743],[-0.553,-16.186],[-2.554,3.999],[-0.359,11.393],[-8.824,-3.573],[7.33,9.727],[-5.147,-9.033],[-5.659,-1.253],[9.021,9.98],[9.597,8.37],[-4.316,-0.04],[9.749,15.171],[1.8,1.642],[1.809,6.222],[1.026,2.798],[-3.241,0.417],[4.292,13.327],[1.642,-1.833],[-3.896,1.58],[-2.85,-0.198],[-2.72,-6.06],[7.913,16.221],[3.176,4.229],[2.803,0.71],[4.934,3.274],[4.216,13.802],[-3.191,-6.599],[1.269,1.657],[-1.799,6.428],[-0.431,-3.236],[1.745,9.184],[0.857,8.493],[-3.456,-0.149],[-0.481,-0.229],[1.906,-4.868],[7.984,6.205],[3.342,-1.366],[-3.938,-11.827],[-1.68,4.846],[3.999,1.016],[-1.18,-7.418],[0.315,-5.138],[0.598,0.692],[3.33,11.303],[2.388,3.751],[0.108,0.731],[2.174,16.767],[2.701,-2.378],[3.205,3.309],[-9.264,-13.34],[5.598,4.484],[2.874,5.378],[4.587,3.415],[0.473,2.395],[0.978,2.764],[-2.354,-7.034],[-2.197,5.738],[-1.901,4.418]];
+  const RF = 2.50, MRP = 3.1900;   // the app's output for ITX.MC: Rf (EUR default), E[Rm] 5.6900% − Rf
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const $ = s => document.querySelector(s);
   const NS = 'http://www.w3.org/2000/svg';
@@ -403,7 +404,7 @@ python server.py   # then open http://localhost:8000</pre>
     let sxx = 0, sxy = 0, syy = 0; for (const [x, y] of P){ sxx += (x-mx)**2; sxy += (x-mx)*(y-my); syy += (y-my)**2 }
     const b = sxy / sxx; return {n, mx, my, sxx, sxy, syy, b, a: my - b*mx, r2: sxy*sxy/(sxx*syy), sse: s => syy - 2*s*sxy + s*s*sxx};
   }
-  window.__capm = ols(DATA);   // read by the visual check: must give β 1.141
+  window.__capm = ols(DATA);   // read by the visual check: must give β 1.129
 
   /* one scatter, drawn at its real pixel size so the 12px ticks stay 12px on a phone */
   function Scatter(svg, o){
@@ -540,13 +541,13 @@ python server.py   # then open http://localhost:8000</pre>
     const me = bowl.querySelector('#bowl-me'); if (me && bw.bx){ me.setAttribute('cx', bw.bx(s)); me.setAttribute('cy', bw.by(e)) }
     const gap = e / full.sse(full.b) - 1;
     verdict.innerHTML = Math.abs(s - full.b) < .006 ? '<b class="t-b">That is the least squares line.</b> No slope does better: you are at the bottom of the bowl.'
-      : `Your line misses by <b class="tab">${fmt(gap * 100, 1)}%</b> more than least squares. Slide toward <b class="t-b">1.14</b>.`;
+      : `Your line misses by <b class="tab">${fmt(gap * 100, 1)}%</b> more than least squares. Slide toward <b class="t-b">1.13</b>.`;
   }
   range.addEventListener('input', () => updLS());
 
   /* security market line: E[R] against beta, euro line vs US line */
   const sml = $('#sml');
-  const pts = [['ITX.MC', 1.141, 5.84, 'end', -10, -5], ['KO', .284, 5.20, 'middle', 0, -11], ['MSFT, AAPL', 1.075, 5.00, 'middle', 0, 20], ['', 1.098, 4.99], ['NVDA', 2.231, 4.70, 'end', 0, -11]];
+  const pts = [['ITX.MC', 1.129, 6.10, 'end', -10, -5], ['KO', .218, 4.96, 'middle', 0, -11], ['MSFT, AAPL', 1.051, 5.09, 'middle', 0, 20], ['', 1.042, 5.09], ['NVDA', 2.400, 5.30, 'end', 0, -11]];
   function drawSML(){
     const W = sml.clientWidth; if (!W) return; const H = Math.round(clamp(W * .72, 220, 300)), m = {l: 40, r: 14, t: 12, b: 36};
     sml.setAttribute('viewBox', `0 0 ${W} ${H}`); sml.setAttribute('height', H);
@@ -555,12 +556,12 @@ python server.py   # then open http://localhost:8000</pre>
     for (let v = 2; v <= 9; v += 1) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--grid)"/>` + (v % 2 ? '' : `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`);
     for (const v of [0, 1, 2]) s += `<text x="${x(v)}" y="${H - 18}" text-anchor="middle">${v}</text>`;
     s += `<text x="${W - m.r}" y="${H - 2}" text-anchor="end" class="axl">β →</text><text x="${m.l + 4}" y="${m.t + 12}" class="axl">E[R]</text>`;
-    s += `<line x1="${x(0)}" y1="${y(2.5)}" x2="${x(6.5 / 2.9308)}" y2="${y(9)}" style="stroke:var(--b-f)" stroke-width="2"/>`;
-    s += `<line x1="${x(0)}" y1="${y(5.277)}" x2="${x(2.4)}" y2="${y(5.277 - 2.4 * .2578)}" style="stroke:var(--er-f)" stroke-width="2"/>`;
-    s += `<text x="${x(1.75)}" y="${y(2.5 + 1.75 * 2.9308) - 8}" text-anchor="end" style="fill:var(--b)">euro: premium +2.93%</text>`;
-    s += `<text x="${x(2.4)}" y="${y(5.277 - 2.4 * .2578) + 18}" text-anchor="end" style="fill:var(--er)">US: premium −0.26%</text>`;
+    s += `<line x1="${x(0)}" y1="${y(2.5)}" x2="${x(6.5 / 3.19)}" y2="${y(9)}" style="stroke:var(--b-f)" stroke-width="2"/>`;
+    s += `<line x1="${x(0)}" y1="${y(4.928)}" x2="${x(2.4)}" y2="${y(4.928 + 2.4 * .1543)}" style="stroke:var(--er-f)" stroke-width="2"/>`;
+    s += `<text x="${x(1.75)}" y="${y(2.5 + 1.75 * 3.19) - 8}" text-anchor="end" style="fill:var(--b)">euro: premium +3.19%</text>`;
+    s += `<text x="${x(2.4)}" y="${y(4.928 + 2.4 * .1543) + 18}" text-anchor="end" style="fill:var(--er)">US: premium +0.15%</text>`;
     for (const [n, b, r, anc, dx, dy] of pts){
-      if (n === 'MSFT, AAPL'){ s += `<circle cx="${x(1.053)}" cy="${y(5.01)}" r="4.5" style="fill:var(--dot)"/>` } else s += `<circle cx="${x(b)}" cy="${y(r)}" r="4.5" style="fill:var(--dot)"/>`;
+      if (n === 'MSFT, AAPL'){ s += `<circle cx="${x(1.060)}" cy="${y(5.09)}" r="4.5" style="fill:var(--dot)"/>` } else s += `<circle cx="${x(b)}" cy="${y(r)}" r="4.5" style="fill:var(--dot)"/>`;
       if (n) s += `<text x="${x(b) + dx}" y="${y(r) + dy}" text-anchor="${anc}" style="fill:var(--ink)">${n}</text>`;
     }
     sml.innerHTML = s;
